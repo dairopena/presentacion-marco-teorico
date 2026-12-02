@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Humanos con Medios: del marco al análisis</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<!--
+  Presentación del marco teórico (2-dic-2026). Funciona sin internet.
+  Abrir: doble clic en servir.sh (o «python3 -m http.server 8000» en esta carpeta) y entrar a http://localhost:8000
+  Teclas: → / espacio / clic avanzan · ← retrocede · O vista general · N notas · F pantalla completa · P ventana del presentador
+  Cada cuadro se ubica con data-x, data-y (centro en el lienzo), data-k (tamaño), data-s (acercamiento de la cámara) y data-r (giro).
+-->
+</head>
+<body>
+<div id="vp">
+ <div id="world">
+  <svg id="ruta" aria-hidden="true"><path id="rutap" fill="none" stroke="#d6d6d6" stroke-width="14" stroke-dasharray="2 40" stroke-linecap="round"/></svg>
+
+  <!-- ===================== PORTADA ===================== -->
+  <section class="step pos frame portada" data-x="0" data-y="-2300" data-k="2.2" data-t="Portada">
+   <div class="regla"></div>
+   <h1>Humanos con Medios</h1>
+   <p class="sub">Del marco teórico al análisis en la tarea «¿Quién tiene la razón?»</p>
+   <p class="aut">Dairo Janover Peña Cárdenas<span>Maestría en Enseñanza de las Ciencias Exactas y Naturales · Universidad Nacional de Colombia, sede Palmira</span></p>
+   <aside class="nota">Voy a presentar el marco teórico como un recorrido: parto de la pregunta, paso por las ideas del marco, llego a las decisiones de método y termino en la forma de analizar los datos. La idea es mostrar que cada decisión del capítulo 3 tiene un origen en el capítulo 2.</aside>
+  </section>
+
+  <!-- ===================== PUNTO DE PARTIDA ===================== -->
+  <section class="step pos frame pregunta" data-x="-4200" data-y="-400" data-k="1" data-r="-5" data-t="La pregunta del estudio">
+   <h2 style="color:var(--gray);font-size:40px;margin-bottom:26px">La pregunta del estudio</h2>
+   <p class="q">¿Cómo resuelven y validan problemas de límites estudiantes de Cálculo Diferencial, en tutorías del programa GEA, cuando trabajan una tarea primero sin inteligencia artificial y después con el acompañamiento de Gemini?</p>
+   <p class="lect">El marco tiene que decir quién produce la solución cuando Gemini participa en el trabajo y qué conviene observar en ese momento.</p>
+   <aside class="nota">Parto de la pregunta porque el marco se eligió para responderla. Cuando un estudiante resuelve un límite en la hoja, lo lleva a Gemini, lee la respuesta y corrige en rojo, necesito una postura sobre quién produjo esa solución. De esa postura dependen lo que observo, los datos que recojo y la forma en que interpreto lo que pasa.</aside>
+  </section>
+
+  <section class="step pos frame" data-x="-4200" data-y="900" data-k="1" data-r="4" data-t="La tarea">
+   <h2>La tarea «¿Quién tiene la razón?»</h2>
+   <div class="lim">lím<sub>x→3</sub> <span class="fr"><span>x⁴ − 81</span><span>x² − x − 6</span></span> <span style="font-style:normal">=</span> 108/5</div>
+   <div class="mom">
+    <i style="--k:var(--blue)"></i><span><b>Momento 1, sin IA, en azul.</b> Resuelve, juzga los procedimientos de cuatro compañeros y contrasta con la tabla y la gráfica.</span>
+    <i style="--k:var(--red)"></i><span><b>Momento 2, con Gemini, en rojo y sin borrar.</b> Modo de aprendizaje guiado.</span>
+    <i style="--k:var(--blue)"></i><span><b>Momento 3, en azul.</b> Respuesta final y forma de validación.</span>
+   </div>
+   <p class="src" style="margin-top:28px">Ejercicio 24.6 de Pontón. Versiones v1, v2 y v3 aplicadas a G01, G02 y G03.</p>
+   <aside class="nota">La tarea parte del ejercicio 24.6 del taller. La adapté para que no bastara con el algoritmo: el estudiante juzga cuatro procedimientos ajenos, pasa por la tabla y la gráfica y explica un error. Los tres momentos y los dos colores son la forma en que el diseño hace visible lo que el marco pide observar.</aside>
+  </section>
+
+  <!-- ===================== MARCO TEÓRICO ===================== -->
+  <section class="step pos anillo rojo" style="width:2700px;height:2700px" data-x="-1300" data-y="300" data-k="1" data-s="3.15" data-t="Marco teórico">
+   <div class="et" style="top:190px;font-size:140px">Marco teórico</div>
+   <div class="et" style="top:370px;font-size:48px;font-weight:400;color:var(--gray)">Borba y Villarreal (2005): Humanos con Medios</div>
+   <aside class="nota">Entro al marco. Tiene cuatro ideas centrales, que vienen de Humanos con Medios, y dos piezas más: los referentes que lo complementan y las perspectivas que descarté.</aside>
+  </section>
+  <div class="pos circ" style="width:760px;height:760px" data-x="-2120" data-y="-130" data-goto="T1"><div class="et" style="top:92px;font-size:52px">El colectivo</div></div>
+  <div class="pos circ" style="width:760px;height:760px" data-x="-1300" data-y="-130" data-goto="T2"><div class="et" style="top:92px;font-size:52px">Reorganización</div></div>
+  <div class="pos circ" style="width:760px;height:760px" data-x="-480" data-y="-130" data-goto="T3"><div class="et" style="top:92px;font-size:52px">Agencia de los medios</div></div>
+  <div class="pos circ" style="width:760px;height:760px" data-x="-2120" data-y="730" data-goto="T4"><div class="et" style="top:92px;font-size:52px">IA generativa</div></div>
+  <div class="pos circ" style="width:760px;height:760px" data-x="-1300" data-y="730" data-goto="T5"><div class="et" style="top:92px;font-size:52px">Complementos</div></div>
+  <div class="pos circ" style="width:760px;height:760px" data-x="-480" data-y="730" data-goto="T6"><div class="et" style="top:92px;font-size:52px">Lo que no se adoptó</div></div>
+
+  <section class="step pos frame" id="T1" data-x="-2120" data-y="-30" data-k=".28" data-t="El colectivo de humanos con medios">
+   <h2>El colectivo de humanos con medios</h2>
+   <p>Para Borba y Villarreal, el conocimiento matemático lo produce un colectivo de seres humanos y medios: la oralidad, la escritura, el papel y el lápiz, el software. Villarreal precisa que el medio es constitutivo, porque sin él «el conocimiento construido sería otro».</p>
+   <p class="src">Borba y Villarreal (2005, p. 23); Villarreal (2013, p. 86)</p>
+   <p class="lect">En el momento 1 trabaja el colectivo estudiante con papel y lápiz; en el momento 2, el colectivo estudiante con papel y Gemini.</p>
+   <p class="con"><b>Conecta con</b> la metodología: la conversación con Gemini es fuente de datos al mismo nivel que la hoja.</p>
+   <aside class="nota">Esta es la idea que organiza todo. Entiendo que el sujeto que conoce no es el estudiante solo, sino el estudiante con los medios que usa. Por eso no comparo al mismo estudiante con y sin ayuda: comparo dos colectivos distintos, y lo que cada uno produce puede ser distinto.</aside>
+  </section>
+  <section class="step pos frame" id="T2" data-x="-1300" data-y="-30" data-k=".28" data-t="Reorganización del pensamiento">
+   <h2>Reorganización del pensamiento</h2>
+   <ul>
+    <li><b>Sustitución:</b> la computadora reemplaza al ser humano en el trabajo intelectual.</li>
+    <li><b>Suplementación:</b> aumenta la velocidad y el volumen del procesamiento sin mediar la actividad.</li>
+    <li><b>Reorganización</b> (Tikhomirov): modifica la estructura de la actividad intelectual.</li>
+   </ul>
+   <p class="src">Villarreal (2013, p. 102); Borba y Villarreal (2005, pp. 11–13)</p>
+   <p class="lect">Se observa qué cambia cuando entra Gemini (la respuesta, la estrategia, la representación o la justificación) y cuándo el estudiante sostiene lo que tenía.</p>
+   <p class="con"><b>Conecta con</b> el análisis: es la categoría núcleo del libro de códigos.</p>
+   <aside class="nota">Las tres posturas aparecen en las discusiones sobre la IA en la universidad: el temor a que haga el trabajo del estudiante es la sustitución, y la idea de que solo ahorra tiempo es la suplementación. Me ubico en la reorganización, así que busco qué se transforma, y también registro cuando el estudiante mantiene su respuesta frente a lo que le dice Gemini.</aside>
+  </section>
+  <section class="step pos frame" id="T3" data-x="-480" data-y="-30" data-k=".28" data-t="La agencia de los medios">
+   <h2>La agencia de los medios</h2>
+   <p>Borba sostiene que la agencia de los medios es de grados y no binaria, y retoma de Kaptelinin y Nardi la agencia delegada: las cosas actúan según intenciones que otros les asignaron.</p>
+   <p class="src">Borba (2021, p. 14); Google (2025)</p>
+   <p class="lect">Gemini en aprendizaje guiado actúa con la intención de sus diseñadores y con la del mensaje inicial de la tarea, que le pide ayudar a encontrar el error sin corregirlo. Si lo logra se verifica en cada conversación.</p>
+   <p class="con"><b>Conecta con</b> el análisis: categorías de interacción y de respuesta de Gemini.</p>
+   <aside class="nota">Si el colectivo produce el conocimiento, Gemini también actúa en él, pero con intenciones que le pusieron otros: Google, al configurar el modo guiado, y yo, con el mensaje inicial. No doy por hecho que cumpla ese rol; lo observo en cada chat, y por eso hay una categoría para lo que responde Gemini.</aside>
+  </section>
+  <section class="step pos frame" id="T4" data-x="-2120" data-y="830" data-k=".28" data-t="Humanos con IA generativa">
+   <h2>Humanos con IA generativa</h2>
+   <p>Un problema lo es siempre para un colectivo determinado: graficar y = x² + 5x + 6 es un problema con lápiz y papel, pero deja de serlo con GeoGebra. Engelbrecht et al. proponen estudiar qué problemas no triviales pueden resolver los colectivos que incluyen IA.</p>
+   <p class="src">Borba y Balbino (2023, p. 152); Engelbrecht et al. (2025, pp. 44 y 60)</p>
+   <p class="lect">La tarea conserva partes que Gemini no agota: juzgar procedimientos ajenos, explicar un error e interpretar la gráfica.</p>
+   <p class="con"><b>Conecta con</b> el criterio de diseño de la tarea y con el OE4.</p>
+   <aside class="nota">El libro de 2005 no conoce la IA generativa; esto lo tomo de trabajos recientes del mismo grupo. Si Gemini resolviera la tarea de inmediato, dejaría de ser un problema para el colectivo con Gemini. De ahí sale el criterio de diseño, y el OE4 responde a la agenda que proponen Engelbrecht y sus colegas.</aside>
+  </section>
+  <section class="step pos frame" id="T5" data-x="-1300" data-y="830" data-k=".28" data-t="Referentes complementarios">
+   <h2>Referentes complementarios</h2>
+   <p>El marco dice qué observar; estos referentes dan criterios para valorarlo dentro del colectivo.</p>
+   <table>
+    <tr><td>Lithner (2008)</td><td>Razonamiento imitativo o creativo; argumentación verificativa</td></tr>
+    <tr><td>Duval (2006); Moreno-Armella et al. (2008)</td><td>Coordinación de registros; representaciones estáticas y digitales</td></tr>
+    <tr><td>Smith y Stein (1998); Henningsen y Stein (1997)</td><td>Demanda cognitiva y su caída cuando otro asume las partes difíciles</td></tr>
+   </table>
+   <p class="con"><b>Conecta con</b> las categorías de razonamiento, representaciones y tarea.</p>
+   <aside class="nota">Humanos con Medios no me dice si el razonamiento es bueno, cómo se usan las representaciones ni qué tan exigente es la tarea. No traigo otra visión del conocimiento: uso estos autores como criterios para describir lo que produce el colectivo en cada momento. Sé que la compatibilidad entre ellos es un punto que hay que justificar.</aside>
+  </section>
+  <section class="step pos frame" id="T6" data-x="-480" data-y="830" data-k=".28" data-t="Perspectivas no adoptadas">
+   <h2>Perspectivas no adoptadas</h2>
+   <p>La génesis instrumental (Trouche, 2004) y la inteligencia híbrida (Molenaar, 2022) tratan al ser humano y a la herramienta como entidades separadas que se relacionan o se reparten el trabajo. Humanos con Medios los toma como una unidad, que es lo que pide una pregunta sobre lo que produce el colectivo.</p>
+   <p class="lect">El costo de la elección es que el marco describe con menos precisión cómo aprende el estudiante a usar la herramienta, y ese aspecto queda fuera del análisis.</p>
+   <aside class="nota">Consideré la génesis instrumental, que usé en la versión anterior del proyecto, y la inteligencia híbrida. Las dejé porque separan al estudiante de la herramienta, y mi pregunta es por lo que producen juntos. Reconozco que pierdo detalle sobre cómo el estudiante aprende a usar Gemini.</aside>
+  </section>
+
+  <!-- ===================== METODOLOGÍA ===================== -->
+  <section class="step pos anillo" style="width:2000px;height:2000px" data-x="1900" data-y="900" data-k="1" data-s="2.35" data-t="Metodología">
+   <div class="et" style="top:360px;font-size:120px">Metodología</div>
+   <div class="et" style="top:510px;font-size:42px;font-weight:400;color:var(--gray)">Estudio de casos cualitativo</div>
+   <aside class="nota">Paso a la metodología. Aquí muestro tres decisiones que salen directamente del marco.</aside>
+  </section>
+  <div class="pos circ" style="width:560px;height:560px" data-x="1300" data-y="980" data-goto="M1"><div class="et" style="top:60px;font-size:40px">Coherencia</div></div>
+  <div class="pos circ" style="width:560px;height:560px" data-x="1900" data-y="980" data-goto="M2"><div class="et" style="top:60px;font-size:40px">Lo que se registra</div></div>
+  <div class="pos circ" style="width:560px;height:560px" data-x="2500" data-y="980" data-goto="M3"><div class="et" style="top:60px;font-size:40px">La tarea</div></div>
+
+  <section class="step pos frame" id="M1" data-x="1300" data-y="1050" data-k=".22" data-t="Coherencia entre marco y método">
+   <h2>Coherencia entre marco y método</h2>
+   <p>Borba y Villarreal piden que la visión del conocimiento, las preguntas y los procedimientos estén en resonancia, para no producir una investigación incoherente.</p>
+   <p class="src">Borba y Villarreal (2005, p. 198); Yin (2018)</p>
+   <p class="lect">Si el conocimiento se produce en un colectivo y en una situación concreta, el método observa procesos en contexto: un estudio de casos cualitativo, en el que cada caso es una aplicación de la tarea (G01/v1, G02/v2, G03/v3).</p>
+   <aside class="nota">Aquí está el puente. Los autores dicen que la visión del conocimiento y los procedimientos deben estar en resonancia. Si el conocimiento lo produce un colectivo en una sesión concreta, no puedo aislar variables; necesito mirar cada aplicación de la tarea como un caso, con sus estudiantes dentro.</aside>
+  </section>
+  <section class="step pos frame" id="M2" data-x="1900" data-y="1050" data-k=".22" data-t="Lo que el marco obliga a registrar">
+   <h2>Lo que el marco obliga a registrar</h2>
+   <p>Como el sujeto es el colectivo, se registra lo que escribe el estudiante, lo que le pide a Gemini, lo que Gemini responde y lo que el estudiante hace después.</p>
+   <ul>
+    <li>Hoja en azul y rojo, sin borrar</li>
+    <li>Conversación completa con Gemini</li>
+    <li>Audio de las rondas y de la conversación final</li>
+    <li>Notas de campo y caracterización</li>
+   </ul>
+   <p class="con"><b>Conecta con</b> la triangulación de fuentes y la revisión con los directores.</p>
+   <aside class="nota">Cada fuente responde a una parte del colectivo. La hoja muestra al estudiante con papel y lápiz y, en rojo, lo que cambió después; el chat muestra lo que hizo Gemini; el audio y las notas muestran lo que pasó alrededor. Ninguna basta sola, por eso las triangulo.</aside>
+  </section>
+  <section class="step pos frame" id="M3" data-x="2500" data-y="1050" data-k=".22" data-t="Una tarea que siga siendo un problema">
+   <h2>Una tarea que siga siendo un problema</h2>
+   <p>Gemini interviene después del trabajo sin IA, de modo que el estudiante ya tiene una respuesta propia que revisar, y la consigna exige acciones que la herramienta no resuelve sola.</p>
+   <p class="lect">Las tres versiones documentan cómo se ajustó la tarea entre aplicaciones, que es materia del OE1 y del OE4.</p>
+   <aside class="nota">Este criterio viene directamente de Borba y Balbino. El orden de los momentos no es casual: si Gemini entrara primero, el estudiante no tendría nada propio que contrastar. Cada versión de la tarea se ajustó según lo que pasó en el grupo anterior.</aside>
+  </section>
+
+  <!-- ===================== ANÁLISIS ===================== -->
+  <section class="step pos anillo rojo" style="width:2000px;height:2000px" data-x="4700" data-y="-300" data-k="1" data-s="2.35" data-t="Análisis">
+   <div class="et" style="top:360px;font-size:120px">Análisis</div>
+   <div class="et" style="top:510px;font-size:42px;font-weight:400;color:var(--gray)">Libro de códigos v3: 13 categorías, 63 códigos</div>
+   <aside class="nota">Llego al análisis: de dónde salen las categorías, cómo leo un episodio y qué alcance tiene el marco.</aside>
+  </section>
+  <div class="pos circ" style="width:560px;height:560px" data-x="4100" data-y="-220" data-goto="A1"><div class="et" style="top:60px;font-size:40px">Categorías</div></div>
+  <div class="pos circ" style="width:560px;height:560px" data-x="4700" data-y="-220" data-goto="A2"><div class="et" style="top:60px;font-size:40px">Un episodio</div></div>
+  <div class="pos circ" style="width:560px;height:560px" data-x="5300" data-y="-220" data-goto="A3"><div class="et" style="top:60px;font-size:40px">Alcances</div></div>
+
+  <section class="step pos frame" id="A1" data-x="4100" data-y="-150" data-k=".22" data-t="De las ideas del marco a las categorías">
+   <h2 style="margin-bottom:20px">De las ideas del marco a las categorías</h2>
+   <table>
+    <tr><td>Reorganización (núcleo)</td><td>Tikhomirov; Borba y Villarreal</td></tr>
+    <tr><td>Actividad en el colectivo</td><td>El colectivo como sujeto</td></tr>
+    <tr><td>Interacción y respuesta de Gemini</td><td>Agencia de los medios</td></tr>
+    <tr><td>Representaciones</td><td>Duval; Moreno-Armella et al.</td></tr>
+    <tr><td>Tipo de razonamiento</td><td>Lithner</td></tr>
+    <tr><td>Errores tipificados y validación</td><td>Análisis de la tarea</td></tr>
+    <tr><td>La tarea</td><td>Smith y Stein; Henningsen y Stein</td></tr>
+    <tr><td>Afecto (propuesta)</td><td>Valores y emociones en el colectivo (Borba, 2021)</td></tr>
+   </table>
+   <aside class="nota">Cada categoría dice de dónde sale. Las centrales salen de Humanos con Medios; las de razonamiento, representaciones y tarea salen de los complementos. La de afecto es una propuesta y habría que confirmar si los datos permiten observarla.</aside>
+  </section>
+  <section class="step pos frame" id="A2" data-x="4700" data-y="-150" data-k=".22" data-t="Cómo se lee un episodio">
+   <h2>Cómo se lee un episodio</h2>
+   <div class="ep">
+    <b class="az">Azul</b><span>Factoriza x⁴ − 81 como (x² − 9)² y obtiene 0.</span>
+    <b class="ro">Rojo</b><span>Gemini le pide desarrollar (x² − 9)²; el estudiante corrige a (x² − 9)(x² + 9) y llega a 21,6.</span>
+    <b class="az">Final</b><span>Valida con valores cercanos a 3.</span>
+   </div>
+   <p class="lect">Reorganización: corrige un error propio. Gemini guía. Pasa de lo algebraico a lo numérico. Valida por comprobación numérica. Queda por decidir si el medio fue imprescindible o marginal (Borba y Villarreal, 2005, p. 198).</p>
+   <p class="src" style="margin-top:22px">Ejemplo construido con el error previsto de Bruno; no proviene de los datos.</p>
+   <aside class="nota">Muestro cómo leería un episodio con un ejemplo construido, no con datos. La pregunta que tomo del libro es si el cambio en rojo habría ocurrido sin Gemini. Para responderla uso la matriz por momento y cruzo la hoja con el chat y el audio. Así evito atribuirle a la herramienta todo lo que pasa en el segundo momento.</aside>
+  </section>
+  <section class="step pos frame" id="A3" data-x="5300" data-y="-150" data-k=".22" data-t="Alcances del marco">
+   <h2>Alcances del marco</h2>
+   <p>El marco identifica transformaciones en la práctica sin juzgar si hubo «mejora» (Borba y Villarreal, 2005, p. 23); por eso los resultados se redactan como cambios, permanencias y reorganizaciones.</p>
+   <p class="lect">Para discutir: «medios» no aparece en el objetivo; compatibilidad de los complementos con el marco; relación entre resolver y validar; categoría de afecto.</p>
+   <aside class="nota">El marco no mide mejoras, y eso define cómo escribiré los resultados. Cierro con los puntos que señaló Gilbert, porque quiero decidirlos con ustedes antes de escribir el análisis.</aside>
+  </section>
+
+  <!-- ===================== SÍNTESIS ===================== -->
+  <section class="step pos frame sintesis" data-x="4700" data-y="1600" data-k="1.2" data-t="Síntesis">
+   <h2 style="color:var(--red)">Síntesis</h2>
+   <p class="grande">El marco define la unidad que se observa, que es el colectivo; lo que se busca, que es la reorganización y la agencia de Gemini, y la condición de la tarea. Los complementos dan criterios para valorar razonamiento, representaciones y demanda; la metodología registra el colectivo completo y el análisis lee cada episodio con esas categorías.</p>
+   <aside class="nota">Si algo queda claro, quisiera que fuera que las decisiones del método y las categorías no son una lista aparte, sino consecuencias de la postura sobre quién produce el conocimiento.</aside>
+  </section>
+ </div>
+</div>
+
+<div id="barra"></div>
+<div id="cont"></div>
+<div id="ayuda">→ avanzar · ← retroceder · O vista general · N notas · F pantalla completa · P presentador</div>
+<div id="notas" hidden><b id="notast"></b><span id="notasx"></span></div>
+
+<script src="presentacion.js"></script>
+</body>
+</html>
