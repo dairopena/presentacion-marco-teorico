@@ -51,7 +51,9 @@ function apply(c) {
   world.style.transform = `translate(${W / 2}px,${H / 2}px) scale(${z}) rotate(${-c.r}deg) translate(${-c.x}px,${-c.y}px)`;
 }
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Las transiciones van siempre activas: GNOME con «animaciones desactivadas» hace que Chrome pida menos movimiento,
+// y en una presentación tipo Prezi el vuelo de la cámara es parte del contenido. La tecla M las apaga o las enciende.
+let reduce = false;
 function fly(to) {
   if (anim) cancelAnimationFrame(anim.id);
   const from = { ...cam };
@@ -105,6 +107,7 @@ else {
     else if (k === 'End') go(S.length - 1);
     else if (k === 'o' || k === 'O' || k === 'Escape') overview();
     else if (k === 'n' || k === 'N') notas.hidden = !notas.hidden;
+    else if (k === 'm' || k === 'M') reduce = !reduce;
     else if (k === 'f' || k === 'F') { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen()).catch(() => {}); }
     else if (k === 'p' || k === 'P') window.open(location.pathname + '?presentador', 'presentador', 'width=1000,height=700');
   });
